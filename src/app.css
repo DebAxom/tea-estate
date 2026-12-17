@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/literata';
+@import '@fontsource-variable/public-sans';
+
+@theme {
+	--color-leaf: #1f3d2b;
+	--color-flush: #8db255;
+	/* Darkened slightly from #B5651D so white text on liquor and liquor links on mist both clear WCAG AA (4.5:1) */
+	--color-liquor: #9e5514;
+	--color-cup: #4a2112;
+	--color-silt: #5e554a;
+	--color-mist: #edf0ea;
+	--color-paper: #ffffff;
+	--color-ink: #1a1e1b;
+	--color-rule: #cbd2c8;
+
+	--font-serif: 'Literata Variable', Georgia, Cambria, 'Times New Roman', Times, serif;
+	--font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+	--text-xs: 0.875rem;
+	--text-sm: 0.875rem;
+	--text-base: 1rem;
+	--text-lg: 1.125rem;
+	--text-xl: 1.25rem;
+	--text-2xl: 1.5rem;
+	--text-3xl: 2rem;
+	--text-4xl: 2.75rem;
+	--text-5xl: 4rem;
+	--text-hero: 5.5rem;
+}
+
+@layer base {
+	html {
+		background-color: var(--color-mist);
+		color: var(--color-ink);
+		font-family: var(--font-sans);
+		font-size: 100%;
+		line-height: 1.5;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	body {
+		min-height: 100dvh;
+		display: flex;
+		flex-direction: column;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		font-family: var(--font-serif);
+		font-weight: 500;
+		letter-spacing: -0.015em;
+	}
+
+	:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+		outline: 2px solid var(--color-liquor);
+		outline-offset: 2px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
