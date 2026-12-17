@@ -5,14 +5,16 @@
 
 	interface Props {
 		item: NavItem;
+		transparent?: boolean;
 	}
 
-	let { item }: Props = $props();
+	let { item, transparent = false }: Props = $props();
 	let open = $state(false);
 	let containerEl: HTMLLIElement | undefined = $state();
 
 	const menuId = $derived(`nav-menu-${item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`);
 	const isActive = $derived(page.url.pathname === item.href || (item.href !== '/' && page.url.pathname.startsWith(`${item.href}/`)) || (item.children?.some((child) => page.url.pathname === child.href) ?? false));
+	const linkClass = $derived(transparent ? (isActive ? 'text-paper underline underline-offset-4' : 'text-paper/90 hover:text-paper') : isActive ? 'text-liquor' : 'text-ink hover:text-liquor');
 
 	function handleWindowKeydown(event: KeyboardEvent) {
 		if (event.key === 'Escape' && open) {
@@ -32,10 +34,10 @@
 <li bind:this={containerEl} class="relative">
 	{#if item.children?.length}
 		<div class="flex items-center gap-0.5">
-			<a href={item.href} aria-current={isActive ? 'page' : undefined} class="rounded-sm px-2.5 py-1.5 text-sm font-medium transition-colors {isActive ? 'text-liquor' : 'text-ink hover:text-liquor'}">
+			<a href={item.href} aria-current={isActive ? 'page' : undefined} class="rounded-sm px-2.5 py-1.5 text-sm font-medium transition-colors {linkClass}">
 				{item.label}
 			</a>
-			<button type="button" aria-expanded={open} aria-controls={menuId} aria-label={`Toggle ${item.label} submenu`} onclick={() => (open = !open)} class="cursor-pointer rounded-sm p-1 text-silt hover:text-liquor">
+			<button type="button" aria-expanded={open} aria-controls={menuId} aria-label={`Toggle ${item.label} submenu`} onclick={() => (open = !open)} class="cursor-pointer rounded-sm p-1 transition-colors {transparent ? 'text-paper/80 hover:text-paper' : 'text-silt hover:text-liquor'}">
 				<Icon name="chevron-down" class="h-4 w-4 transition-transform {open ? 'rotate-180' : ''}" />
 			</button>
 		</div>
@@ -51,7 +53,7 @@
 			</ul>
 		{/if}
 	{:else}
-		<a href={item.href} aria-current={isActive ? 'page' : undefined} class="rounded-sm px-2.5 py-1.5 text-sm font-medium transition-colors {isActive ? 'text-liquor' : 'text-ink hover:text-liquor'}">
+		<a href={item.href} aria-current={isActive ? 'page' : undefined} class="rounded-sm px-2.5 py-1.5 text-sm font-medium transition-colors {linkClass}">
 			{item.label}
 		</a>
 	{/if}
