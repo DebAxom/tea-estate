@@ -4,6 +4,10 @@ export const founderProfile = {
 	name: 'Late Hemendra Prasad Barooah',
 	years: '1926 – July 2013',
 	title: 'Founder & Former Chairman',
+	image: {
+		src: '/founder.png',
+		alt: 'Late Hemendra Prasad Barooah, Founder & Former Chairman, seated at his desk'
+	},
 	summary: 'First person from North East India to earn an MBA from Harvard Business School (1949), Padma Shri awardee (2013), and pioneer who re-established B & A Limited in 1950 and helped establish the Guwahati Tea Auction Centre.',
 	paragraphs: [
 		'Born in 1926 to Raibahadur Siva Prasad Barooah and Kamal Kumari Barooah, Hemendra Prasad Barooah graduated among the top ten students of Calcutta University before becoming the first person from North East India to earn an MBA from Harvard Business School in 1949.',

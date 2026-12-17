@@ -16,6 +16,6 @@
 
 <Band tone="mist">
 	<Container>
-		<ProfileLayout name={founderProfile.name} role={founderProfile.title} years={founderProfile.years} summary={founderProfile.summary} paragraphs={founderProfile.paragraphs} photoTodo="Archival portrait of Late Hemendra Prasad Barooah" />
+		<ProfileLayout name={founderProfile.name} role={founderProfile.title} years={founderProfile.years} summary={founderProfile.summary} paragraphs={founderProfile.paragraphs} image={founderProfile.image} photoTodo="Archival portrait of Late Hemendra Prasad Barooah" />
 	</Container>
 </Band>

@@ -5,7 +5,7 @@
 		caption?: string;
 		photoTodo: string;
 		tone?: 'leaf' | 'cup';
-		aspect?: 'video' | 'square' | 'portrait' | 'wide';
+		aspect?: 'video' | 'square' | 'portrait' | 'wide' | 'auto';
 		class?: string;
 	}
 
@@ -15,7 +15,8 @@
 		video: 'aspect-[16/10]',
 		square: 'aspect-square',
 		portrait: 'aspect-[4/5]',
-		wide: 'aspect-[21/9]'
+		wide: 'aspect-[21/9]',
+		auto: ''
 	};
 </script>
 
